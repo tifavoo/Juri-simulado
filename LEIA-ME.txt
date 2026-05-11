@@ -1,0 +1,80 @@
+Pegar o IP local do computador (ideal deixar fixo)
+
+Instalar Node.js
+
+abrir terminal na pasta onde esta o script e html e executar os seguintes comandos 
+
+npm init -y
+npm install express
+npm install xlsx
+
+após subir o servidor com o comando:
+
+node server.js
+
+deverá aparecer a mensagem
+ 
+Rodando em https://SEU.ENDEREÇO.DE.IP.:3000
+
+
+
+Caso de erro de certificado fazer o seguinte procedimento:
+
+Instala o mkcert:
+
+https://github.com/FiloSottile/mkcert/releases
+
+Baixa o .exe e coloca numa pasta tipo:
+
+C:\mkcert\
+
+executa no power shell:
+
+cd C:\mkcert
+.\mkcert -install
+
+executa comando para gerar certificado com IP:
+
+.\mkcert 192.168.0.105 (digitar o seu endereço de IP local)
+
+devera gerar dois arquivos com nome similar:
+ 
+192.168.0.105.pem
+192.168.0.105-key.pem
+
+
+Após executar comando para instalar HTTPS no servidor:
+
+npm install https
+
+Copia os arquivos para pasta onde esta HTML e Script (LISTA DE PRESENÇA ) e após altera no final do server.js:
+
+const https = require('https');
+const fs = require('fs');
+
+const options = {
+  key: fs.readFileSync('192.168.0.105-key.pem'), --o nome devera do arquivo gerado--
+  cert: fs.readFileSync('192.168.0.105.pem') --o nome devera do arquivo gerado--
+};
+
+https.createServer(options, app).listen(3000, () => {
+    console.log("Rodando em https://192.168.0.105:3000"); --Aqui vai aparecer o endereço do seu IP e porta 3000--
+}); 
+
+IP do Servidor
+Sufixo DNS específico à conexão: 
+Descrição: QLogic BCM5716C Gigabit Ethernet (NDIS VBD Client) #37
+Endereço Físico: ‎74-86-7A-F5-AA-13
+DHCP Ativado: Sim
+Endereço IPv4: 192.168.12.75
+Máscara de Sub-rede IPv4: 255.255.240.0
+Concessão Obtida: sexta-feira, 10 de abril de 2026 11:30:21
+Vencimento da Concessão: sexta-feira, 10 de abril de 2026 12:05:20
+Gateway Padrão IPv4: 192.168.0.1
+Servidor DHCP IPv4: 192.168.0.1
+Servidores DNS IPv4: 208.67.222.222, 8.8.8.8, 8.8.4.4
+Servidor WINS IPv4: 
+NetBIOS sobre Tcpip Habilitado: Sim
+Endereço IPv6 link-local: fe80::d68:b1d:13de:63fb%6
+Gateway Padrão IPv6: 
+Servidor DNS IPv6: 
